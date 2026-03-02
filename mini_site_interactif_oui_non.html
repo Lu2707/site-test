@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Question</title>
+  <style>
+    body {
+      background-color: pink;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      position: relative;
+    }
+
+    .oui {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .non {
+      background-color: #f44336;
+      color: white;
+      position: absolute;
+    }
+
+    #resultat {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="box">
+    <h1>Est-ce que je t'aime ?</h1>
+
+    <button class="oui" onclick="repondre('oui')">Oui</button>
+    <button class="non" id="nonBtn">Non</button>
+
+    <div id="resultat"></div>
+  </div>
+
+  <script>
+    const nonBtn = document.getElementById('nonBtn');
+    const box = document.getElementById('box');
+
+    nonBtn.addEventListener('mouseover', () => {
+      const boxRect = box.getBoundingClientRect();
+
+      const maxX = boxRect.width - nonBtn.offsetWidth;
+      const maxY = boxRect.height - nonBtn.offsetHeight;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      nonBtn.style.left = randomX + 'px';
+      nonBtn.style.top = randomY + 'px';
+    });
+
+    function repondre(reponse) {
+      const resultat = document.getElementById('resultat');
+      if (reponse === 'oui') {
+        resultat.textContent = 'Gagné 🎉';
+      } else {
+        resultat.textContent = 'Raté 😢';
+      }
+    }
+  </script>
+</body>
+</html>
